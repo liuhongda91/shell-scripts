@@ -1,6 +1,14 @@
-local cube = CS.UnityEngine.GameObject.Find("[BuildingBlock] Cube")
+local UnityEngine = CS.UnityEngine
+local cube = UnityEngine.GameObject.Find("[BuildingBlock] Cube")
+local speed = 15
 
-if cube then
-    cube:SetActive(false)
-    print("Cube 已隐藏")
+function Update()
+    if cube ~= nil then
+        cube.transform:Rotate(
+            0,
+            speed * UnityEngine.Time.deltaTime,
+            0,
+            UnityEngine.Space.Self
+        )
+    end
 end
